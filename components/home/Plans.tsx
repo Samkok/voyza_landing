@@ -2,14 +2,14 @@ import type { CSSProperties } from 'react'
 
 // No prices: the app reads them live from the stores, so the site never states them.
 const FREE = [
-  'Create trips and explore the sample trip',
+  'Create trips and add up to 5 places',
   'Optimize routes and see opening hours on the map',
   'Share trips, and plan together with a free account',
   'Join trips friends share with you, and copy one',
   'Preview an Auto-plan for your days',
 ]
 
-const PRO = ['Add your own places, as many as you need', 'Apply Auto-plan across the whole trip', 'Copy more than one shared trip']
+const PRO = ['Add as many places as you need', 'Apply Auto-plan across the whole trip', 'Copy more than one shared trip']
 
 function Ticket({ pro, kicker, title, items, stub, delay }: {
   pro?: boolean

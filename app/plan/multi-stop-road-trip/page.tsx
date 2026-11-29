@@ -44,8 +44,8 @@ export default function Page() {
           with changes appearing live.
         </p>
         <p className={s.p}>
-          Creating trips and trying the sample trip are free with no account. Adding your own places needs
-          VoyZa Pro, and the yearly plan starts with a free trial.
+          Creating trips and your first 5 places are free with no account. More places need VoyZa Pro, and
+          the yearly plan starts with a free trial.
         </p>
       </InApp>
 

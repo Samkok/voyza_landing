@@ -42,7 +42,7 @@ export default function PrivacyPage() {
       meta={
         <>
           <p>
-            <span>Last updated:</span> November 14, 2026
+            <span>Last updated:</span> November 29, 2026
           </p>
           <p>
             <span>Effective date:</span> October 8, 2026
@@ -106,8 +106,8 @@ export default function PrivacyPage() {
             <tbody>
               <tr>
                 <td className={td}><strong className={strong}>Account &amp; identity</strong></td>
-                <td className={td}>Email address and password (the password is used only to authenticate you and is stored hashed by Supabase); your VoyZa user ID; and, if you add them on the Profile screen, your first and last name. The App does not ask for a phone number, photo, date of birth or address.</td>
-                <td className={td}>You, at sign-up / in your profile</td>
+                <td className={td}>Email address and password (the password is used only to authenticate you and is stored hashed by Supabase); your VoyZa user ID; and, if you add them on the Profile screen, your first and last name. The App does not ask for a phone number, photo, date of birth or address. If you sign in with Google or Apple instead, we receive from that provider your email address (with Apple you can choose a private relay address that forwards to your inbox), your name if the provider shares it, and an identifier for your account with that provider; no VoyZa password is created, and we receive no other data from your Google or Apple account. If you sign in with Apple, we also keep a token that Apple issues to VoyZa for your account, used only to disconnect VoyZa from your Apple ID when you delete your account.</td>
+                <td className={td}>You, at sign-up / in your profile; Google or Apple, if you sign in with them</td>
                 <td className={td}>Supabase (authentication + profile database; password authentication is handled by Supabase). Your name, if you have added it, is shared with RevenueCat as a subscriber attribute; your email address is not (versions of the App before October 2026 stored it there, and the current version removes it the next time you open the App while signed in). If you choose "Remember me", your email is kept on your device, as is a short list of addresses you have signed in with, to fill the sign-in form.</td>
               </tr>
               <tr>
@@ -136,7 +136,7 @@ export default function PrivacyPage() {
               </tr>
               <tr>
                 <td className={td}><strong className={strong}>Usage &amp; analytics</strong></td>
-                <td className={td}>In-app events such as sign-up, trip created, place added (and your total place count), route optimized (and number of stops), trial started, and purchase (with value and currency).</td>
+                <td className={td}>In-app events such as sign-up (and whether you used your email, Google or Apple), the screens you open, trip created, place added (and your total place count), route optimized (and number of stops), trial started, and purchase (with value and currency).</td>
                 <td className={td}>Derived from your use of the App</td>
                 <td className={td}>Firebase Analytics / Google Analytics 4 (where usage analytics is on). A smaller set of events — install, app open, sign-up, trip created, first route optimized, trial started, purchase — is also sent to Meta where ads measurement is on (see Section 6).</td>
               </tr>
@@ -354,7 +354,7 @@ export default function PrivacyPage() {
         <p className={p}>Where ads measurement is on, Meta's SDK inside the App sends Meta:</p>
         <ul className={ul}>
           <li>that the App was <strong className={strong}>installed</strong> and <strong className={strong}>opened</strong>, and how long each session lasted;</li>
-          <li>that you <strong className={strong}>signed up</strong> (and that you did so by email — never the address itself) and <strong className={strong}>created a trip</strong>;</li>
+          <li>that you <strong className={strong}>signed up</strong> (and whether you did so with your email, Google or Apple — never the address itself) and <strong className={strong}>created a trip</strong>;</li>
           <li>that you <strong className={strong}>optimized a route</strong> — reported once per installation, the first time it happens while ads measurement is on, and only the fact that it happened: never the route itself, its places or the number of stops;</li>
           <li>an install-level identifier created by Meta's SDK, and your device's advertising identifier where the conditions above are met;</li>
           <li>on iOS, if you open the App from one of our Meta ads, the link from that ad, so that Meta can credit the ad — never a trip link or any other link the App is opened with;</li>
@@ -497,6 +497,20 @@ export default function PrivacyPage() {
                 <td className={td}><Ext href="https://policies.google.com/privacy">policies.google.com/privacy</Ext></td>
               </tr>
               <tr>
+                <td className={td}><strong className={strong}>Google Sign-In</strong></td>
+                <td className={td}>Independent controller</td>
+                <td className={td}>Signing in with your Google account, if you choose to</td>
+                <td className={td}>Google confirms your identity to us, and so knows that you signed in to VoyZa; we receive the data listed under Account &amp; identity in Section 2</td>
+                <td className={td}><Ext href="https://policies.google.com/privacy">policies.google.com/privacy</Ext></td>
+              </tr>
+              <tr>
+                <td className={td}><strong className={strong}>Sign in with Apple</strong></td>
+                <td className={td}>Independent controller</td>
+                <td className={td}>Signing in with your Apple ID, if you choose to (iOS); disconnecting VoyZa from your Apple ID when you delete your account</td>
+                <td className={td}>Apple confirms your identity to us, and so knows that you signed in to VoyZa; we receive the data listed under Account &amp; identity in Section 2. When you delete your account, we send Apple the token it issued to VoyZa so that Apple revokes it</td>
+                <td className={td}><Ext href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</Ext></td>
+              </tr>
+              <tr>
                 <td className={td}><strong className={strong}>Google Ads</strong></td>
                 <td className={td}>Independent/joint controller for ad measurement</td>
                 <td className={td}>App-install campaign delivery and conversion measurement</td>
@@ -541,7 +555,7 @@ export default function PrivacyPage() {
             </thead>
             <tbody>
               <tr>
-                <td className={td}>Google / Firebase (Analytics, FCM, Performance, Maps/Places, Google Ads)</td>
+                <td className={td}>Google / Firebase (Analytics, FCM, Performance, Maps/Places, Google Ads, Google Sign-In)</td>
                 <td className={td}>United States</td>
                 <td className={td}>EU-US Data Privacy Framework certification (and UK Extension / Swiss-US framework) <strong className={strong}>and</strong> EU SCCs + UK IDTA</td>
               </tr>
@@ -551,7 +565,7 @@ export default function PrivacyPage() {
                 <td className={td}>Meta Platforms, Inc.'s EU-US Data Privacy Framework certification (and UK Extension / Swiss-US framework) <strong className={strong}>and</strong> the EU SCCs incorporated in Meta's data transfer terms</td>
               </tr>
               <tr>
-                <td className={td}>Apple (App Store, Apple Search Ads)</td>
+                <td className={td}>Apple (App Store, Apple Search Ads, Sign in with Apple)</td>
                 <td className={td}>United States</td>
                 <td className={td}>EU-US Data Privacy Framework certification <strong className={strong}>and/or</strong> EU SCCs + UK IDTA</td>
               </tr>
@@ -589,6 +603,7 @@ export default function PrivacyPage() {
           <li><strong className={strong}>Subscription and purchase records:</strong> retained for the life of the subscription relationship and then for up to <strong className={strong}>7 years</strong> to meet legal, tax, and accounting obligations.</li>
           <li><strong className={strong}>Subscription event history (<Code>user_subscription_history</Code>):</strong> a per-event audit log retained to support billing accuracy and reconciliation. Events recorded before you sign up are keyed only to an anonymous store identifier (no account link); a signed-up user's history is deleted when you delete your account.</li>
           <li><strong className={strong}>Push tokens:</strong> an inactive token is retained to suppress stale deliveries; all push tokens are deleted when you delete your account.</li>
+          <li><strong className={strong}>Sign in with Apple token:</strong> kept while your account exists. When you delete your account, it is kept only until Apple confirms it is revoked, and never longer than <strong className={strong}>30 days</strong>.</li>
           <li><strong className={strong}>Referrals and invitations:</strong> your referral code and referral records (who referred whom, and reward status) are retained while your account is active and deleted when you delete your account. A pending invitation to a person who is not yet a user (their email, the trip, and your referral code) is deleted as soon as it is claimed or after it expires (<strong className={strong}>30 days</strong>), whichever comes first. The log of invitation emails you sent is kept while your account exists.</li>
           <li><strong className={strong}>Public trip links:</strong> a trip's share code and copy count are kept while the trip exists; making the trip private revokes the link and code at once.</li>
           <li><strong className={strong}>Email verification codes:</strong> stored only as one-way hashes and expire after 10 minutes; the record that a code was sent is kept while your account exists.</li>
@@ -624,6 +639,7 @@ export default function PrivacyPage() {
           <li>cascade-delete your trip collaborations, your referral code and referral records, any pending invitations you created, associated subscription records, and your stored push tokens (<Code>device_tokens</Code>); and</li>
           <li>hand over to the trip owner any places you added to someone else's trip (they stay in that trip, marked as handed over from a deleted account), while places other people added to your trips stay with those people; and</li>
 
+          <li>if you signed in with Apple, ask Apple to revoke VoyZa’s access to your Apple ID (VoyZa then leaves the “Sign in with Apple” list in your Apple ID settings) and delete the token we kept for that; and</li>
           <li>clear VoyZa data stored locally on your device.</li>
         </ul>
         <p className={p}>
@@ -724,7 +740,7 @@ export default function PrivacyPage() {
       <section className="space-y-6">
         <h2 className={h2}>15. Third-Party Links and Services</h2>
         <p className={p}>
-          The App may link to or open third-party apps and services — for example, opening Google Maps or a ride-hailing app for directions, or the Apple App Store / Google Play for subscriptions. These third parties have their own privacy policies, and we are not responsible for their practices. We encourage you to review the privacy policy of any third-party service you use.
+          The App may link to or open third-party apps and services — for example, opening Google Maps or a ride-hailing app for directions, the Apple App Store / Google Play for subscriptions, or Google’s or Apple’s own sign-in screen when you sign in with them. These third parties have their own privacy policies, and we are not responsible for their practices. We encourage you to review the privacy policy of any third-party service you use.
         </p>
       </section>
 

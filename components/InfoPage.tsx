@@ -100,7 +100,7 @@ function GetTheApp() {
         Your next trip, <em className="font-accent text-[1.08em] italic text-coral">in order.</em>
       </h2>
       <p className="mt-4 max-w-md text-[17px] leading-relaxed text-ink-soft">
-        VoyZa is on iPhone and Android. Start with the sample trip, no account needed.
+        VoyZa is on iPhone and Android. Plan your first day free, no account needed.
       </p>
       <StoreBadges className="mt-7" />
     </section>

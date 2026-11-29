@@ -124,7 +124,7 @@ export default function FAQ() {
     {
       question: 'Can I collaborate with friends on a trip?',
       answer:
-        'Yes, on the free plan. Invite others to a trip by email as editors or viewers and see changes in real time. Everyone needs a free account. Viewing and editing a shared trip are free; adding new places needs VoyZa Pro for the person adding them.',
+        'Yes, on the free plan. Invite others to a trip by email as editors or viewers and see changes in real time. Everyone needs a free account. Viewing and editing a shared trip are free; each person can add 5 places on the free plan, and more with VoyZa Pro.',
     },
     {
       question: 'Can anonymous users collaborate?',
@@ -133,7 +133,7 @@ export default function FAQ() {
     },
     {
       question: 'What is included in VoyZa Pro?',
-      answer: `Adding places to your trips, as many as you need (creating trips is free)
+      answer: `Unlimited places in your trips (the free plan holds 5; creating trips is free)
 
 Auto-plan — apply a day-by-day plan across your whole trip (previewing a plan is free)
 
@@ -154,7 +154,7 @@ Route optimization, opening hours, sharing and planning together are free for ev
     {
       question: 'What happens if my subscription expires?',
       answer:
-        'You go back to the free plan: your trips and places stay, and you can still optimize, share and plan together, but you cannot add new places, apply new Auto-plan proposals, or copy further shared trips until you subscribe again.',
+        'You go back to the free plan: your trips and places stay, and you can still optimize, share and plan together, but you cannot add places beyond the free 5, apply new Auto-plan proposals, or copy further shared trips until you subscribe again.',
     },
     {
       question: 'Is my data safe?',
@@ -181,6 +181,8 @@ All your personal information stored in our database
 All trips you created
 
 Any collaboration privileges you had as a trip owner
+
+If you signed in with Apple, VoyZa is also removed from your Apple ID (iOS Settings → your name → Sign in with Apple).
 
 Any local data stored on your device (for anonymous trips) must be deleted manually by removing the app or clearing local storage.
 

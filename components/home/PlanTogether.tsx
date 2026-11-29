@@ -64,7 +64,7 @@ export default function PlanTogether() {
             Invite friends by email as editors or viewers. Everyone sees the same map, and changes appear on every phone as they happen.
           </p>
           <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-ink-soft">
-            Planning together is free. Each person needs a free account, and adding new places needs VoyZa Pro for whoever adds them.
+            Planning together is free. Each person needs a free account and can add 5 places free; more places need VoyZa Pro.
           </p>
           <div className="mt-8 max-w-lg border-t border-ink/15 pt-6">
             <p className="font-label text-[11px] uppercase tracking-[.2em] text-ink-mute">Or share it</p>

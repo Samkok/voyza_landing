@@ -23,7 +23,7 @@ const faqs: Faq[] = [
   },
   {
     q: 'Is VoyZa free?',
-    a: 'Free to start, with no account: create trips, explore the sample trip with route optimization, join trips friends share with you, and copy one shared trip. Adding your own places needs VoyZa Pro, which also lets you apply Auto-plan proposals and copy more than one shared trip. Pro is sold as a weekly Trip Pass, monthly, yearly, or a one-time Lifetime purchase; the yearly plan starts with a 7-day free trial where the store offers it, and prices are shown in the app before you confirm.',
+    a: 'Free to start, with no account: create trips, add up to 5 places and optimize their route, join trips friends share with you, and copy one shared trip. VoyZa Pro adds as many places as you need, applies Auto-plan proposals and copies more than one shared trip. Pro is sold as a weekly Trip Pass, monthly, yearly, or a one-time Lifetime purchase; the yearly plan starts with a 7-day free trial where the store offers it, and prices are shown in the app before you confirm.',
   },
   {
     q: 'Do I need an account?',
@@ -31,7 +31,7 @@ const faqs: Faq[] = [
   },
   {
     q: 'Can I plan a trip with friends?',
-    a: 'Yes, on the free plan. Invite people to a trip by email as editors or viewers; everyone sees the same map and changes appear live. Adding new places needs VoyZa Pro for the person adding them. You can also share a trip as a link that opens without the app, or as a code that lets someone copy the trip into their own VoyZa.',
+    a: 'Yes, on the free plan. Invite people to a trip by email as editors or viewers; everyone sees the same map and changes appear live. Each person can add 5 places on the free plan, and more with VoyZa Pro. You can also share a trip as a link that opens without the app, or as a code that lets someone copy the trip into their own VoyZa.',
   },
   {
     q: 'Does VoyZa work offline?',
@@ -142,12 +142,12 @@ export default function HowItWorksPage() {
 
       <InApp title="What is free and what Pro adds">
         <p className={s.p}>
-          Free, with no account: creating trips, the sample trip, route optimization and day planning for the
-          places in a trip, opening hours, sharing, and one copy of a trip shared with you. A free account adds
+          Free, with no account: creating trips, up to 5 places with route optimization and day planning,
+          opening hours, sharing, and one copy of a trip shared with you. A free account adds
           sync across devices and planning together with friends.
         </p>
         <p className={s.p}>
-          VoyZa Pro lets you add your own places, apply Auto-plan proposals across the whole trip, and copy more
+          VoyZa Pro lets you add as many places as you need, apply Auto-plan proposals across the whole trip, and copy more
           than one shared trip. It is sold through the App Store and Google Play as a weekly Trip Pass, monthly,
           yearly, or a one-time Lifetime purchase. The yearly plan starts with a 7-day free trial where the store
           offers it; prices are shown in the app before you confirm, and subscriptions are cancelled through

@@ -18,7 +18,7 @@ export default function Download() {
           Your next trip, <em className="font-accent text-[1.08em] italic text-coral">in order.</em>
         </h2>
         <p className="mx-auto mt-5 max-w-md text-[18px] leading-relaxed text-ink-soft">
-          Free to download on iPhone and Android. Start with the sample trip, no account needed.
+          Free to download on iPhone and Android. Plan your first day free, no account needed.
         </p>
         <StoreBadges className="mt-9 justify-center" />
       </div>

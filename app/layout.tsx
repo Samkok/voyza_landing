@@ -43,7 +43,7 @@ const softwareJsonLd = {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
-    description: 'Free to download: create trips, try the sample trip and plan together. Adding your own places needs VoyZa Pro (weekly, monthly, yearly with a free trial, or lifetime).',
+    description: 'Free to download: create trips, add 5 places, optimize their route and plan together. VoyZa Pro adds unlimited places (weekly, monthly, yearly with a free trial, or lifetime).',
   },
   featureList: [
     'Multi-stop route optimization on real roads',

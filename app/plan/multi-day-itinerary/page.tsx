@@ -44,8 +44,9 @@ export default function Page() {
           a slow morning.
         </p>
         <p className={s.p}>
-          Creating a trip and previewing an Auto-plan proposal are free. Adding places and applying a proposal
-          need VoyZa Pro, shown in the app with current prices; the yearly plan starts with a free trial.
+          Creating a trip, your first 5 places and previewing an Auto-plan proposal are free. More places and
+          applying a proposal need VoyZa Pro, shown in the app with current prices; the yearly plan starts with a
+          free trial.
         </p>
       </InApp>
 

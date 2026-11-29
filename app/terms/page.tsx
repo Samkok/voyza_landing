@@ -3,7 +3,7 @@ import LegalPage, { legal } from '@/components/LegalPage'
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms and Conditions" meta={<p>Last updated: November 14, 2026</p>}>
+    <LegalPage title="Terms and Conditions" meta={<p>Last updated: November 29, 2026</p>}>
       <p className={legal.p}>
         Welcome to VoyZa ("App", "we", "our", or "us"). These Terms and Conditions ("Terms") govern your access to and use of the VoyZa mobile application and related services.
       </p>
@@ -52,6 +52,7 @@ export default function TermsPage() {
           <li>You are responsible for maintaining the confidentiality of your login credentials.</li>
           <li>You are responsible for all activities under your account.</li>
           <li>You must provide accurate and complete information.</li>
+          <li>You can create an account with your email address, or with your Google or Apple account (Sign in with Apple is offered in the iOS app). If that account uses the same email address as an existing VoyZa account, you sign in to that account. Signing in with Google or Apple is also subject to that provider’s own terms.</li>
         </ul>
       </section>
 
@@ -85,13 +86,13 @@ export default function TermsPage() {
           VoyZa offers a free tier and paid access to premium features ("VoyZa Pro"). VoyZa Pro is available as an auto-renewing subscription — weekly ("Trip Pass"), monthly, or yearly — or as a one-time Lifetime purchase. Prices, billing period, and any free-trial terms are shown at the point of purchase and may vary by region and over time. A free trial, where the store offers you one, is available on the yearly plan only (currently 7 days); the weekly, monthly and Lifetime options start with payment.
         </p>
         <p className={legal.p}>
-          On the free plan you can create trips, explore the sample trip, view and edit trips you are invited to, optimize routes for the places already in a trip, share, and make one copy of a shared trip. Adding new places — to your own trip or to one shared with you — needs VoyZa Pro, as do copying a place to another day, duplicating a trip with its places, applying an Auto-plan proposal, and copying more than one shared trip. This follows the person who adds the place, not the owner of the trip. Places you have already saved stay in your trips. We may change what the free plan includes from time to time. Whether you qualify for the free trial is decided by the store; when a trial starts while you are signed in, we record a device identifier to detect repeated trials and referral abuse (see the Privacy Policy).
+          On the free plan you can create trips, add up to 5 places, view and edit trips you are invited to, optimize routes, share, and make one copy of a shared trip. The 5 places are counted across all your trips, for the person who adds them, not the owner of the trip; removing a place frees its slot, and copying places to another day or duplicating a trip with its places counts as adding them. Adding more than 5 places — to your own trip or to one shared with you — needs VoyZa Pro, as do applying an Auto-plan proposal and copying more than one shared trip. Places you have already saved stay in your trips. We may change what the free plan includes from time to time. Whether you qualify for the free trial is decided by the store; when a trial starts while you are signed in, we record a device identifier to detect repeated trials and referral abuse (see the Privacy Policy).
         </p>
         <p className={legal.p}>
           Paid plans may include:
         </p>
         <ul className={legal.ul}>
-          <li>Adding places to your trips (search, nearby, or a pasted Maps link)</li>
+          <li>Adding more than 5 places to your trips (search, nearby, or a pasted Maps link)</li>
 
           <li>Applying Auto-plan proposals to your trip</li>
 
