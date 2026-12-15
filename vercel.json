@@ -14,7 +14,11 @@
     },
     {
       "source": "/t/:token",
-      "destination": "https://dkbibfjszsohtixjxlle.supabase.co/functions/v1/public-trip?t=:token"
+      "destination": "/t"
+    },
+    {
+      "source": "/j/:token",
+      "destination": "/j"
     }
   ],
   "headers": [

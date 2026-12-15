@@ -1,4 +1,4 @@
-/* The link pages (/r referral, /c shared trip): one card on the paper map, in the
+/* The link pages (/r referral, /c shared trip, /j trip invite, /t itinerary): one card on the paper map, in the
    home page's style. Plain HTML, so the fonts are self-hosted copies of the
    site's own Latin subsets (all SIL Open Font License). */
 
@@ -206,6 +206,18 @@ button, .btn-reset { font-family: inherit; }
   margin-bottom: 10px;
 }
 .hint.show { display: block; }
+/* Trip invite: the button and its hint, then the steps. */
+.join-block { margin-bottom: 28px; }
+
+/* Shared itinerary: the map, then each day as numbered stops on the route. */
+.trip-map {
+  display: block; width: 100%; height: auto; aspect-ratio: 640 / 336;
+  object-fit: cover; background: var(--paper-deep);
+  border: 1px solid var(--paper-line); border-radius: 16px;
+  margin-bottom: 26px;
+}
+.day li { padding-bottom: 16px; }
+p.cta { border-top: 1px solid var(--paper-line); padding-top: 22px; margin-bottom: 16px; }
 .or {
   display: flex; align-items: center; gap: 12px;
   color: var(--ink-mute); font-family: var(--label); font-weight: 500;

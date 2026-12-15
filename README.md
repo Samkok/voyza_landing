@@ -87,6 +87,18 @@ Because the rewrite runs on Vercel's platform, the `/r/{CODE}` path only resolve
 
 Like `/r/{CODE}`, the path only resolves once deployed; locally use `/c/index.html?c=AB12CD`.
 
+### Trip invite pages
+
+`public/j/index.html` is the page behind a Plan together invite from the app (`https://voyza.xtremon.com/j/{TOKEN}`, 20 hex characters). `vercel.json` rewrites every `/j/{TOKEN}` path to it. The page reads the invite's preview (who invited you, the trip, dates, places, what you can do) from the `trip-invite` Supabase function as JSON (`?t={TOKEN}&format=json`) and shows an **Open in VoyZa** button (`voyza://join/{TOKEN}`; on Android an `intent://` link that falls back to Google Play). A link that was turned off shows "This invite link was turned off".
+
+The page is static rather than a rewrite to the function because Supabase serves HTML from functions as `text/plain`, so browsers would show the raw code. The function's CORS lets only `voyza.xtremon.com` (and `www.`) read the JSON; anywhere else, including a local preview and Vercel preview deployments, the page falls back to a plain "You're invited to plan a trip" with the button still working. Locally use `/j/index.html?t={TOKEN}`.
+
+Link previews in messengers show the generic "A trip invite on VoyZa", since crawlers don't run the page's script. `/j/*` is not in `apple-app-site-association` yet, so iPhones open the page rather than the app (see the app repo's `docs/redesign/CHECKLIST.md`, step 7).
+
+### Shared itinerary pages
+
+`public/t/index.html` is the read-only itinerary behind a trip link from the app (`https://voyza.xtremon.com/t/{TOKEN}`, 32 to 80 hex characters). `vercel.json` rewrites every `/t/{TOKEN}` path to it, for the same `text/plain` reason as `/j`. The page reads the trip from the `public-trip` Supabase function as JSON (`?t={TOKEN}&format=json`) and shows its name, the map picture and each day's places; a link that was turned off shows "This trip link was turned off". The same CORS rule applies, so off the live site the page says "Couldn't load this trip". Locally use `/t/index.html?t={TOKEN}`. Link previews show the generic "A trip plan on VoyZa".
+
 ### Opening the app straight from a shared trip link
 
 Tapping `https://voyza.xtremon.com/c/{CODE}` in a messenger can open the app without passing through the page. Each platform checks a file on this site first:

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A trip invite · VoyZa</title>
+<meta property="og:title" content="A trip invite on VoyZa">
+<meta property="og:description" content="Open it in VoyZa to plan the trip together.">
+<meta property="og:type" content="website">
+<link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/brand/card.css">
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <a class="brand" href="/"><img src="/brand/voyza-icon.png" alt="" width="32" height="32">VoyZa</a>
+      <div class="route" aria-hidden="true">
+        <span class="line"></span>
+        <svg viewBox="0 0 24 30"><path d="M12 29s9-9.6 9-17A9 9 0 0 0 3 12c0 7.4 9 17 9 17z" fill="#E4553F"/><circle cx="12" cy="11.5" r="3.4" fill="#FBF6EC"/></svg>
+      </div>
+    </div>
+    <div class="body">
+      <p class="kicker">Plan together</p>
+      <h1 id="headline">A trip invite</h1>
+      <p class="sub" id="facts" role="status">Loading the invite…</p>
+      <p class="sub" id="role" hidden></p>
+
+      <div class="join-block" id="join-block" hidden>
+        <a class="open-btn" id="open-btn" href="#">Open in VoyZa</a>
+        <div class="hint" id="hint" role="status">Nothing happened? Install
+          VoyZa below, then open this link again.</div>
+      </div>
+
+      <div class="steps" id="steps" hidden>
+        <p class="steps-title" id="steps-title">New to VoyZa?</p>
+        <ol>
+          <li>Install the app below</li>
+          <li>Come back and tap <b>Open in VoyZa</b></li>
+          <li>Sign in with one tap, and you're on the trip</li>
+        </ol>
+      </div>
+
+      <div class="stores" id="stores">
+        <a class="store-btn store-primary" id="ios-btn"
+           href="https://apps.apple.com/app/id6758559163"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><span class="small">Download on the</span> <span class="big">App Store</span></span></a>
+        <a class="store-btn store-secondary" id="android-btn"
+           href="https://play.google.com/store/apps/details?id=com.superiordev.voyza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><span class="small">Get it on</span> <span class="big">Google Play</span></span></a>
+      </div>
+    </div>
+    <div class="footer"><a href="/">VoyZa · voyza.xtremon.com</a></div>
+  </div>
+
+<script>
+(function () {
+  // The preview comes from the trip-invite function as JSON. Its CORS lets
+  // only this site read it; elsewhere (local, Vercel previews) the fetch
+  // fails and the page falls back to a plain invite.
+  var API = 'https://dkbibfjszsohtixjxlle.supabase.co/functions/v1/trip-invite';
+  var LIVE = 'Everyone sees the same days and the same order, and changes show up live.';
+  var playUrl = 'https://play.google.com/store/apps/details?id=com.superiordev.voyza';
+
+  // Token from /j/{TOKEN}, with ?t={TOKEN} as a fallback for hosts without
+  // the rewrite. Twenty hex characters, the same check the function makes.
+  var m = location.pathname.match(/\/j\/([0-9A-Fa-f]{20})\/?$/);
+  var token = (m ? m[1] : (new URLSearchParams(location.search).get('t') || ''))
+      .trim().toLowerCase();
+  var valid = /^[0-9a-f]{20}$/.test(token);
+
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  // iPadOS reports itself as a Mac; the touch points give it away.
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+      (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+  function el(id) { return document.getElementById(id); }
+  var headline = el('headline'), factsEl = el('facts'), roleEl = el('role');
+  var openBtn = el('open-btn'), hint = el('hint');
+
+  // Put the visitor's own store first.
+  if (isAndroid) {
+    var ios = el('ios-btn'), android = el('android-btn');
+    el('stores').insertBefore(android, ios);
+    android.className = 'store-btn store-primary';
+    ios.className = 'store-btn store-secondary';
+  }
+
+  function showJoin(openUrl) {
+    if (!/^voyza:\/\/join\/[0-9a-f]{20}$/.test(openUrl || '')) {
+      openUrl = 'voyza://join/' + token;
+    }
+    if (isAndroid) {
+      // An intent link opens the app when it is installed and falls back
+      // to the Play Store when it is not.
+      openBtn.href = openUrl.replace(/^voyza:\/\//, 'intent://') +
+        '#Intent;scheme=voyza;package=com.superiordev.voyza;' +
+        'S.browser_fallback_url=' + encodeURIComponent(playUrl) + ';end';
+    } else if (isIOS) {
+      openBtn.href = openUrl;
+      openBtn.addEventListener('click', function () {
+        // If the app opened, this page is in the background by now.
+        setTimeout(function () {
+          if (document.visibilityState === 'visible') hint.classList.add('show');
+        }, 1800);
+      });
+    } else {
+      // Desktop: the app lives on the phone.
+      openBtn.style.display = 'none';
+      el('steps-title').textContent = 'Open this link on your phone';
+    }
+    el('join-block').hidden = false;
+    el('steps').hidden = false;
+  }
+
+  function showInvite(d) {
+    headline.textContent = d.headline;
+    factsEl.textContent = [d.facts, d.buddies].filter(Boolean).join(' · ');
+    roleEl.textContent = [d.role, LIVE].filter(Boolean).join(' ');
+    roleEl.hidden = false;
+    document.title = d.headline + ' · VoyZa';
+    showJoin(d.open_url);
+  }
+
+  // The preview could not be read, but the link may still work.
+  function showPlain() {
+    headline.textContent = "You're invited to plan a trip";
+    factsEl.textContent = LIVE;
+    showJoin();
+  }
+
+  function showOff() {
+    headline.textContent = 'This invite link was turned off';
+    factsEl.textContent = 'Ask whoever sent it for a new one. Planning a trip ' +
+      'of your own? VoyZa puts your places in the best order, day by day.';
+    document.title = 'Invite link turned off · VoyZa';
+  }
+
+  if (!valid) { showOff(); return; }
+
+  fetch(API + '?t=' + token + '&format=json').then(function (r) {
+    return r.json().catch(function () { return null; });
+  }).then(function (d) {
+    if (d && d.ok === true && d.headline) showInvite(d);
+    else if (d && d.ok === false) showOff();
+    else showPlain();
+  }, showPlain);
+})();
+</script>
+</body>
+</html>
