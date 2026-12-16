@@ -1,9 +1,6 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
 import { fontVariables } from './fonts'
-
-const inter = Inter({ subsets: ['latin'] })
 
 const POSITIONING =
   'VoyZa turns the places you save into the smartest route for each day of your trip.'
@@ -64,7 +61,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
-      <body className={inter.className}>
+      <body>
         {/* Lets CSS hide scroll-reveal content only when a script will reveal it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }} />

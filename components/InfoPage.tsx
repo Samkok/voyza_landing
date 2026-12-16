@@ -6,34 +6,34 @@ export { APP_STORE, PLAY_STORE, POSITIONING, SITE } from './site'
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
 
-// Guide typography, in the home page's "paper map" style.
+// Guide typography, in the app's "Lines" look.
 export const styles = {
-  h2: 'mt-16 mb-5 text-balance font-display text-[clamp(1.75rem,3.4vw,2.3rem)] leading-[1.08] tracking-[-.012em] text-ink',
+  h2: 'mt-16 mb-5 text-balance font-display text-[clamp(2rem,3.8vw,2.6rem)] font-bold uppercase leading-[.98] text-ink',
   h3: 'mt-8 mb-3 font-body text-[20px] font-semibold text-ink',
   p: 'mb-5 text-[18px] leading-[1.7] text-ink-soft',
-  ul: "mb-5 space-y-3 text-[18px] leading-[1.7] text-ink-soft [&>li]:relative [&>li]:pl-7 [&>li]:before:absolute [&>li]:before:left-1 [&>li]:before:top-[.72em] [&>li]:before:h-2 [&>li]:before:w-2 [&>li]:before:rounded-full [&>li]:before:bg-coral [&>li]:before:content-['']",
+  ul: "mb-5 space-y-3 text-[18px] leading-[1.7] text-ink-soft [&>li]:relative [&>li]:pl-7 [&>li]:before:absolute [&>li]:before:left-1 [&>li]:before:top-[.6em] [&>li]:before:h-[11px] [&>li]:before:w-[11px] [&>li]:before:rounded-full [&>li]:before:border-[3px] [&>li]:before:border-route [&>li]:before:content-['']",
   strong: 'font-semibold text-ink',
-  a: 'rounded-sm text-ink underline decoration-coral decoration-2 underline-offset-4 transition-colors hover:text-coral-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-coral',
+  a: 'rounded-sm font-medium text-action-ink underline decoration-2 underline-offset-4 transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-action',
 }
 
 export type Step = { title: string; body: ReactNode }
 
-/** A method as a route: numbered stops joined by the dotted itinerary line, drawn in as each stop scrolls up. */
+/** A method as a route: numbered stops on the red line, as the app draws a day, drawn in as each stop scrolls up. */
 export function RouteSteps({ steps }: { steps: Step[] }) {
   return (
     <ol className="mb-6 mt-8">
       {steps.map((s, i) => (
         <li key={s.title} data-reveal style={d(60)} className="relative pb-10 pl-[4.25rem] last:pb-2">
           {i < steps.length - 1 && (
-            <span aria-hidden="true" className="rail-y rail-draw rail-draw-y absolute bottom-1 left-[19px] top-[54px] w-[6px]" />
+            <span aria-hidden="true" className="rail-y rail-draw rail-draw-y absolute bottom-0 left-[19px] top-[22px] w-[6px]" />
           )}
           <span
             aria-hidden="true"
-            className="absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full bg-coral font-label text-[15px] font-medium text-white shadow-[0_0_0_5px_#F2EADB]"
+            className="absolute left-0 top-0 z-[1] grid h-11 w-11 place-items-center rounded-full border-[5px] border-route bg-white font-display text-[21px] font-bold leading-none text-route"
           >
-            {String(i + 1).padStart(2, '0')}
+            {i + 1}
           </span>
-          <h3 className="text-balance pt-1.5 font-display text-[23px] leading-snug text-ink">{s.title}</h3>
+          <h3 className="text-balance pt-2 font-display text-[25px] font-bold uppercase leading-[1.02] text-ink">{s.title}</h3>
           <p className="mt-2 text-[18px] leading-[1.7] text-ink-soft">{s.body}</p>
         </li>
       ))}
@@ -46,13 +46,13 @@ export function InApp({ title = 'How VoyZa does it', children }: { title?: strin
   return (
     <section
       data-reveal
-      className="mb-6 mt-16 rounded-[24px] border border-paper-line bg-paper-hi px-6 pb-3 pt-7 shadow-[0_24px_50px_-36px_rgba(19,34,56,.55)] sm:px-9 sm:pt-9"
+      className="mb-6 mt-16 rounded-key border-2 border-ink bg-white px-6 pb-3 pt-7 shadow-[10px_10px_0_#D5E7FA] sm:px-9 sm:pt-9"
     >
-      <p className="flex items-center gap-2.5 font-label text-[11px] uppercase tracking-[.2em] text-coral-ink">
+      <p className="flex items-center gap-2.5 font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-action-ink">
         <img src="/brand/voyza-icon.png" alt="" width={22} height={22} className="h-[22px] w-[22px] rounded-[6px]" />
         In the app
       </p>
-      <h2 className="mb-5 mt-3 text-balance font-display text-[clamp(1.6rem,3vw,2rem)] leading-[1.1] text-ink">{title}</h2>
+      <h2 className="mb-5 mt-4 text-balance font-display text-[clamp(1.8rem,3.2vw,2.3rem)] font-bold uppercase leading-[.98] text-ink">{title}</h2>
       {children}
     </section>
   )
@@ -74,9 +74,9 @@ export function FaqSection({ faqs, heading = 'Questions people ask' }: { faqs: F
   return (
     <section>
       <h2 className={styles.h2}>{heading}</h2>
-      <dl className="border-b border-ink/15">
+      <dl className="border-b border-line">
         {faqs.map((f) => (
-          <div key={f.q} className="border-t border-ink/15 py-6">
+          <div key={f.q} className="border-t border-line py-6">
             <dt className="font-body text-[19px] font-semibold leading-snug text-ink">{f.q}</dt>
             <dd className="mt-2.5 text-[17px] leading-[1.7] text-ink-soft">{f.a}</dd>
           </div>
@@ -93,11 +93,11 @@ function GetTheApp() {
     <section
       id="download"
       data-reveal
-      className="mt-20 rounded-[28px] border border-paper-line bg-paper-hi px-6 pb-10 pt-9 shadow-[0_30px_70px_-40px_rgba(19,34,56,.6)] sm:px-10"
+      className="mt-20 rounded-key border-2 border-ink bg-white px-6 pb-10 pt-9 shadow-[10px_10px_0_#D5E7FA] sm:px-10"
     >
-      <p className="font-label text-[11px] uppercase tracking-[.2em] text-coral-ink">Free to download</p>
-      <h2 className="mt-3 text-balance font-display text-[clamp(2rem,4.2vw,2.9rem)] leading-[1.02] tracking-[-.018em] text-ink">
-        Your next trip, <em className="font-accent text-[1.08em] italic text-coral">in order.</em>
+      <p className="font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-action-ink">Free to download</p>
+      <h2 className="mt-4 text-balance font-display text-[clamp(2.2rem,4.6vw,3.2rem)] font-bold uppercase leading-[.94] text-ink">
+        Your next trip, in order.
       </h2>
       <p className="mt-4 max-w-md text-[17px] leading-relaxed text-ink-soft">
         VoyZa is on iPhone and Android. Plan your first day free, no account needed.

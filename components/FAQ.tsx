@@ -27,24 +27,24 @@ function FAQItem({ question, answer, id, isActive, onOpen }: FAQItemProps) {
   }
 
   return (
-    <div id={id} className="scroll-mt-24 border-b border-ink/15">
+    <div id={id} className="scroll-mt-24 border-b border-line">
       <h3>
         <button
           type="button"
           onClick={handleClick}
           aria-expanded={isOpen}
           aria-controls={`${id}-answer`}
-          className="group flex w-full items-start justify-between gap-6 py-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+          className="group flex w-full items-start justify-between gap-6 py-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-action"
         >
-          <span className="font-display text-[21px] leading-snug text-ink sm:text-[23px]">{question}</span>
+          <span className="text-[19px] font-semibold leading-snug text-ink sm:text-[21px]">{question}</span>
           <span
             aria-hidden="true"
-            className={`relative mt-1 h-7 w-7 shrink-0 rounded-full border transition duration-300 ${
-              isOpen ? 'rotate-45 border-ink bg-ink text-paper-hi' : 'border-ink/25 text-ink group-hover:border-ink'
+            className={`relative mt-0.5 h-8 w-8 shrink-0 rounded-key border-2 transition duration-300 ${
+              isOpen ? 'rotate-45 border-action bg-action text-white' : 'border-ink/30 text-ink group-hover:border-ink'
             }`}
           >
-            <span className="absolute left-1/2 top-1/2 h-px w-3 -translate-x-1/2 -translate-y-1/2 bg-current" />
-            <span className="absolute left-1/2 top-1/2 h-3 w-px -translate-x-1/2 -translate-y-1/2 bg-current" />
+            <span className="absolute left-1/2 top-1/2 h-[2px] w-3.5 -translate-x-1/2 -translate-y-1/2 bg-current" />
+            <span className="absolute left-1/2 top-1/2 h-3.5 w-[2px] -translate-x-1/2 -translate-y-1/2 bg-current" />
           </span>
         </button>
       </h3>
@@ -191,22 +191,24 @@ Important: Account deletion is permanent and cannot be undone. If you wish to re
   ]
 
   return (
-    <section id="faq" className="px-5 py-24 sm:px-8 sm:py-32">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    // On the leg between the last stop and the stay: the line runs past, with no stop of its own.
+    <section id="faq" aria-labelledby="faq-title" className="stop-section">
+      <span aria-hidden="true" className="rail-seg" />
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 pl-[calc(1.25rem_+_var(--gut))] sm:px-8 sm:pl-[calc(2rem_+_var(--gut))] lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <header data-reveal className="lg:sticky lg:top-28 lg:self-start">
-          <p className="font-label text-[11px] uppercase tracking-[.2em] text-coral-ink">FAQ</p>
-          <h2 className="mt-4 font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.02] tracking-[-.018em] text-ink">
-            Questions, <em className="font-accent text-[1.08em] italic text-coral">answered.</em>
+          <h2 id="faq-title" className="font-display text-[clamp(2.5rem,5.4vw,4.4rem)] font-bold uppercase leading-[.92] tracking-[-.005em] text-ink">
+            Questions, answered.
           </h2>
-          <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-ink-soft">
+          <span aria-hidden="true" className="mt-5 block h-[8px] w-[clamp(4rem,6vw,6rem)] bg-action sm:mt-6" />
+          <p className="mt-7 max-w-sm text-[17px] leading-relaxed text-ink-soft">
             Something else? Write to{' '}
-            <a href="mailto:hengsamkok76@gmail.com" className="text-ink underline decoration-coral decoration-2 underline-offset-4">
+            <a href="mailto:hengsamkok76@gmail.com" className="font-medium text-action-ink underline decoration-2 underline-offset-4 hover:text-ink">
               hengsamkok76@gmail.com
             </a>
             .
           </p>
         </header>
-        <div className="border-t border-ink/15">
+        <div className="border-t border-line">
           {faqs.map((faq, index) => {
             const id = generateId(faq.question)
             return (

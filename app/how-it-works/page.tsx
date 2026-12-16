@@ -71,8 +71,8 @@ export default function HowItWorksPage() {
     >
       <section id="demo" data-reveal className="mb-4 mt-2 grid items-center gap-8 sm:grid-cols-[1fr_15rem] sm:gap-10">
         <div>
-          <p className="font-label text-[11px] uppercase tracking-[.2em] text-coral-ink">20-second demo</p>
-          <h2 className="mb-4 mt-3 text-balance font-display text-[clamp(1.75rem,3.4vw,2.3rem)] leading-[1.08] tracking-[-.012em] text-ink">
+          <p className="font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-action-ink">20-second demo</p>
+          <h2 className="mb-4 mt-4 text-balance font-display text-[clamp(2rem,3.8vw,2.6rem)] font-bold uppercase leading-[.98] text-ink">
             Optimize, in 20 seconds
           </h2>
           <p className={s.p}>
@@ -83,7 +83,7 @@ export default function HowItWorksPage() {
         </div>
         <div className="flex justify-center">
           <video
-            className="w-full max-w-[15rem] rounded-[30px] border-[7px] border-ink bg-ink shadow-[0_30px_60px_-30px_rgba(19,34,56,.75)]"
+            className="w-full max-w-[15rem] rounded-[30px] border-[7px] border-ink bg-ink shadow-[12px_12px_0_#D5E7FA]"
             controls
             playsInline
             muted
